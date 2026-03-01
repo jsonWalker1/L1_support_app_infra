@@ -1,0 +1,20 @@
+---
+
+- name: Deploy frontend
+  hosts: web
+  become: yes
+  tasks: 
+    - name: mkdir for frontend
+      file:
+        path: /var/www/app/
+        state: directory
+        owner: tom
+        group: tom
+        mode: '0755'
+
+    - name: deploy frontend
+      ansible.posix.synchronize:
+        src: /home/tom/GoogleDrive/testWeb/repo/frontend/
+        dest: /var/www/app/
+        recursive: yes
+

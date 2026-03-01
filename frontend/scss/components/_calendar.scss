@@ -1,0 +1,133 @@
+// ============================================
+// Calendar Component
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use 'sass:color';
+
+.calendar-controls {
+  @include flex-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-md;
+  background-color: $color-white;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  
+  @include mobile {
+    padding: $spacing-sm;
+  }
+}
+
+.calendar-controls__month {
+  font-size: $font-size-large;
+  font-weight: $font-weight-bold;
+  color: $color-gray-dark;
+  margin: 0;
+  
+  @include mobile {
+    font-size: $font-size-base;
+  }
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: $spacing-xs;
+  background-color: $color-white;
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+  box-shadow: $shadow-md;
+  
+  @include mobile {
+    gap: 2px;
+    padding: $spacing-sm;
+  }
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  padding: $spacing-sm;
+  border: 1px solid $color-gray-light;
+  border-radius: $border-radius-sm;
+  background-color: $color-white;
+  cursor: pointer;
+  transition: background-color $transition-base, transform $transition-fast;
+  position: relative;
+  
+  @include mobile {
+    padding: $spacing-xs;
+    font-size: $font-size-small;
+  }
+  
+  &:hover {
+    background-color: color.adjust($color-primary, $lightness: 45%);
+    transform: scale(1.05);
+  }
+  
+  &--other-month {
+    color: $color-gray-light;
+    background-color: $color-background;
+    cursor: default;
+    
+    &:hover {
+      background-color: $color-background;
+      transform: none;
+    }
+  }
+  
+  &--today {
+    background-color: color.adjust($color-primary, $lightness: 40%);
+    border-color: $color-primary;
+    font-weight: $font-weight-bold;
+  }
+  
+  &--has-events {
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      background-color: $color-primary;
+      border-radius: $border-radius-round;
+    }
+  }
+}
+
+.calendar-day__number {
+  display: block;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-gray-dark;
+  
+  @include mobile {
+    font-size: $font-size-small;
+  }
+}
+
+.calendar-day__events {
+  margin-top: $spacing-xs;
+  font-size: $font-size-small;
+  color: $color-primary;
+}
+
+.calendar-weekday {
+  text-align: center;
+  padding: $spacing-sm;
+  font-weight: $font-weight-bold;
+  color: $color-gray;
+  font-size: $font-size-small;
+  text-transform: uppercase;
+  background-color: $color-background;
+  border-radius: $border-radius-sm;
+  
+  @include mobile {
+    padding: $spacing-xs;
+    font-size: 10px;
+  }
+}
+

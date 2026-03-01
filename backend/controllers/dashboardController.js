@@ -1,0 +1,102 @@
+// ============================================
+// Dashboard Controller
+// ============================================
+
+import { getPool } from '../config/database.js';
+
+/**
+ * Získání dashboard statistik
+ */
+export async function getDashboardStats(req, res, next) {
+  try {
+    const pool = getPool();
+    
+    // Získání statistik z view
+    const statsResult = await pool.query('SELECT * FROM dashboard_stats');
+    const stats = statsResult.rows[0] || {
+      open_tickets: 0,
+      in_progress_tickets: 0,
+      resolved_this_month: 0,
+      total_resolved: 0
+    };
+    
+    // Získání průměrné doby řešení (v hodinách)
+    const avgTimeResult = await pool.query(`
+      SELECT 
+        AVG(EXTRACT(EPOCH FROM (updated_at - created_at)) / 3600) as avg_hours
+      FROM tickets
+      WHERE status = 'resolved'
+        AND updated_at IS NOT NULL
+    `);
+    
+    const avgHours = avgTimeResult.rows[0]?.avg_hours || 0;
+    stats.avg_resolution_hours = parseFloat(avgHours.toFixed(2));
+    
+    res.json({
+      success: true,
+      data: stats
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Získání nejčastějších lokací
+ */
+export async function getTopLocations(req, res, next) {
+  try {
+    const pool = getPool();
+    const limit = parseInt(req.query.limit || '5', 10);
+    
+    const result = await pool.query(`
+      SELECT 
+        location,
+        COUNT(*) as count
+      FROM tickets
+      WHERE location IS NOT NULL AND location != ''
+      GROUP BY location
+      ORDER BY count DESC
+      LIMIT $1
+    `, [limit]);
+    
+    res.json({
+      success: true,
+      data: result.rows
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * Získání urgentních ticketů
+ */
+export async function getUrgentTickets(req, res, next) {
+  try {
+    const pool = getPool();
+    const limit = parseInt(req.query.limit || '5', 10);
+    
+    const result = await pool.query(`
+      SELECT *
+      FROM tickets
+      WHERE priority IN ('urgent', 'high')
+        AND status != 'resolved'
+      ORDER BY 
+        CASE priority
+          WHEN 'urgent' THEN 1
+          WHEN 'high' THEN 2
+        END,
+        created_at DESC
+      LIMIT $1
+    `, [limit]);
+    
+    res.json({
+      success: true,
+      data: result.rows
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+

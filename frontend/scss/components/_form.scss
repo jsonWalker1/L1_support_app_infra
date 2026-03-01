@@ -1,0 +1,107 @@
+// ============================================
+// Form Components
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.ticket-form {
+  @include flex-column;
+  gap: $spacing-md;
+}
+
+.ticket-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+  
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ticket-form__field {
+  @include flex-column;
+  gap: $spacing-xs;
+}
+
+.ticket-form__label {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-gray-dark;
+}
+
+.ticket-form__required {
+  color: $color-error;
+}
+
+.ticket-form__input,
+.ticket-form__textarea,
+.ticket-form__select {
+  @include input-base;
+}
+
+.ticket-form__textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+.ticket-form__actions {
+  display: flex;
+  gap: $spacing-md;
+  justify-content: flex-end;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-gray-light;
+  
+  @include mobile {
+    flex-direction: column-reverse;
+    
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+// Form validation states
+.ticket-form__field {
+  &--error {
+    .ticket-form__input,
+    .ticket-form__textarea,
+    .ticket-form__select {
+      border-color: $color-error;
+      
+      &:focus {
+        border-color: $color-error;
+        box-shadow: 0 0 0 3px rgba($color-error, 0.1);
+      }
+    }
+  }
+  
+  &--success {
+    .ticket-form__input,
+    .ticket-form__textarea,
+    .ticket-form__select {
+      border-color: $color-success;
+      
+      &:focus {
+        border-color: $color-success;
+        box-shadow: 0 0 0 3px rgba($color-success, 0.1);
+      }
+    }
+  }
+}
+
+.ticket-form__error-message {
+  font-size: $font-size-small;
+  color: $color-error;
+  margin-top: $spacing-xs;
+}
+
+.ticket-form__help-text {
+  font-size: $font-size-small;
+  color: $color-gray;
+  margin-top: $spacing-xs;
+}
+

@@ -1,0 +1,357 @@
+// ============================================
+// Dashboard Component
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+  
+  @include desktop {
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-lg;
+  }
+  
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $spacing-sm;
+  }
+}
+
+.stat-card {
+  @include card;
+  text-align: center;
+  transition: transform $transition-base, box-shadow $transition-base;
+  background: rgba(26, 31, 58, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  padding: $spacing-lg;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0;
+    transition: opacity $transition-base;
+  }
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg, $glow-cyan;
+    border-color: rgba(0, 212, 255, 0.5);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+  
+  &--glow {
+    box-shadow: $shadow-md, 0 0 20px rgba(0, 212, 255, 0.1);
+  }
+  
+  &--primary {
+    border-color: rgba(0, 212, 255, 0.3);
+    
+    &::before {
+      background: linear-gradient(90deg, transparent, $color-cyber-blue, transparent);
+    }
+    
+    &:hover {
+      box-shadow: $shadow-lg, $glow-cyan;
+    }
+  }
+  
+  &--success {
+    border-color: rgba(57, 255, 20, 0.3);
+    
+    &::before {
+      background: linear-gradient(90deg, transparent, $color-cyber-green, transparent);
+    }
+    
+    &:hover {
+      box-shadow: $shadow-lg, $glow-green;
+    }
+  }
+  
+  &--warning {
+    border-color: rgba(255, 107, 53, 0.3);
+    
+    &::before {
+      background: linear-gradient(90deg, transparent, $color-cyber-orange, transparent);
+    }
+  }
+  
+  &--info {
+    border-color: rgba(123, 44, 191, 0.3);
+    
+    &::before {
+      background: linear-gradient(90deg, transparent, $color-cyber-purple, transparent);
+    }
+    
+    &:hover {
+      box-shadow: $shadow-lg, $glow-purple;
+    }
+  }
+}
+
+.stat-card__icon {
+  font-size: 2rem;
+  margin-bottom: $spacing-sm;
+  opacity: 0.8;
+}
+
+.stat-card__change {
+  font-size: $font-size-small;
+  margin-top: $spacing-xs;
+  color: $color-gray;
+  
+  &[data-trend="up"] {
+    color: $color-cyber-green;
+  }
+  
+  &[data-trend="down"] {
+    color: $color-cyber-pink;
+  }
+}
+
+.stat-card__title {
+  font-size: $font-size-small;
+  font-weight: $font-weight-medium;
+  color: $color-gray;
+  margin-bottom: $spacing-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card__value {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-cyber-blue;
+  margin: 0;
+  line-height: 1;
+  text-shadow: $glow-cyan;
+  background: linear-gradient(135deg, $color-cyber-blue, $color-cyber-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dashboard-section {
+  margin-top: $spacing-xl;
+  
+  @include mobile {
+    margin-top: $spacing-lg;
+  }
+}
+
+.dashboard-section__header {
+  @include flex-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+  
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-sm;
+  }
+}
+
+.dashboard-section__title {
+  font-size: $font-size-large;
+  font-weight: $font-weight-bold;
+  color: $color-gray;
+  margin: 0;
+}
+
+// Dashboard Widgets
+.dashboard-widget {
+  @include card;
+  background: rgba(26, 31, 58, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  transition: transform $transition-base, box-shadow $transition-base;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg, 0 0 20px rgba(0, 212, 255, 0.1);
+    border-color: rgba(0, 212, 255, 0.4);
+  }
+}
+
+.dashboard-widget__header {
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  margin-bottom: $spacing-md;
+}
+
+.dashboard-widget__title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-gray;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dashboard-widget__content {
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+// Location List
+.location-list {
+  @include flex-column;
+  gap: $spacing-sm;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.location-list__item {
+  @include flex-between;
+  padding: $spacing-sm;
+  background: rgba(0, 212, 255, 0.05);
+  border-radius: $border-radius-sm;
+  border-left: 2px solid $color-cyber-blue;
+  transition: background-color $transition-base;
+  
+  &:hover {
+    background: rgba(0, 212, 255, 0.1);
+  }
+}
+
+.location-list__name {
+  font-weight: $font-weight-medium;
+  color: $color-gray;
+}
+
+.location-list__count {
+  color: $color-cyber-blue;
+  font-weight: $font-weight-bold;
+}
+
+// Activity List
+.activity-list {
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+.activity-item {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  font-size: $font-size-small;
+  color: $color-gray;
+  border-left: 2px solid transparent;
+  transition: all $transition-base;
+  
+  &:hover {
+    border-left-color: $color-cyber-blue;
+    background: rgba(0, 212, 255, 0.05);
+  }
+}
+
+.activity-item__time {
+  color: $color-cyber-blue;
+  font-weight: $font-weight-medium;
+  min-width: 60px;
+}
+
+.activity-item__text {
+  flex: 1;
+}
+
+// Compact Ticket List
+.ticket-list--compact {
+  .ticket-card {
+    padding: $spacing-sm;
+    margin-bottom: $spacing-xs;
+  }
+  
+  .ticket-card__title {
+    font-size: $font-size-base;
+  }
+  
+  .ticket-card__description {
+    display: none;
+  }
+}
+
+// Desktop Grid Layout
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-xl;
+  
+  @include desktop {
+    grid-template-columns: 2fr 1fr;
+    gap: $spacing-xl;
+  }
+}
+
+.dashboard-grid__left {
+  @include flex-column;
+  gap: $spacing-lg;
+}
+
+.dashboard-grid__right {
+  @include flex-column;
+  gap: $spacing-lg;
+}
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  
+  @include desktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include mobile {
+    gap: $spacing-md;
+  }
+}
+
+.chart-card {
+  @include card;
+  background: rgba(26, 31, 58, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  padding: $spacing-lg;
+  text-align: center;
+  transition: transform $transition-base, box-shadow $transition-base;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg, $glow-cyan;
+    border-color: rgba(0, 212, 255, 0.5);
+  }
+  
+  &--large {
+    @include desktop {
+      grid-column: span 2;
+    }
+  }
+}
+
+.chart-card__title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $color-gray;
+  margin-bottom: $spacing-lg;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+

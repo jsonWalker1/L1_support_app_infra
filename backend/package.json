@@ -1,0 +1,30 @@
+{{
+  "name": "l1-support-backend",
+  "version": "1.0.0",
+  "description": "Backend for L1 support app",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "tom",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+  "name": "l1-support-backend",
+  "version": "1.0.0",
+  "description": "Backend for L1 support app",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "tom",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+

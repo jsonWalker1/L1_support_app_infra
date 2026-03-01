@@ -1,0 +1,60 @@
+// ============================================
+// Tickets Component
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.tickets-controls {
+  @include flex-column;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+  
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.tickets-filters {
+  @include flex-column;
+  gap: $spacing-sm;
+  flex: 1;
+  
+  @include tablet {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.tickets-filters__search {
+  @include input-base;
+  flex: 1;
+  
+  @include tablet {
+    max-width: 300px;
+  }
+}
+
+.tickets-filters__select {
+  @include input-base;
+  
+  @include tablet {
+    min-width: 150px;
+  }
+  
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.ticket-list {
+  display: grid;
+  gap: $spacing-md;
+  
+  @include mobile {
+    gap: $spacing-sm;
+  }
+}
+

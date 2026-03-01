@@ -1,0 +1,28 @@
+---
+- hosts: web
+  become: yes
+
+  vars:
+    backend_port: 3000
+    app_root: /var/www/app
+
+  tasks:
+    - name: copy nginx config
+      template:
+        src: /home/tom/GoogleDrive/testWeb/repo/infrastructure/ansible/templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/app
+      notify: restart proxy 
+      
+    - name: Enable site
+      file:
+        src: /etc/nginx/sites-available/app
+        dest: /etc/nginx/sites-enabled/app
+        state: link
+        force: yes
+  
+  handlers:
+    - name: restart proxy
+      service:
+        name: nginx
+        state: restarted
+

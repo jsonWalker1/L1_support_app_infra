@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="L1 Support Manager - pracovní nástroj pro správu ticketů">
+    <title>L1 Support Manager</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header class="app-header">
+        <nav class="app-header__nav">
+            <h1 class="app-header__title">L1 Support Manager</h1>
+            <button class="app-header__menu-btn" aria-label="Otevřít menu" aria-expanded="false">
+                <span class="app-header__menu-icon"></span>
+            </button>
+        </nav>
+        <nav class="app-header__main-nav" aria-label="Hlavní navigace">
+            <ul class="main-nav">
+                <li class="main-nav__item">
+                    <a href="#dashboard" class="main-nav__link main-nav__link--active" data-view="dashboard">Dashboard</a>
+                </li>
+                <li class="main-nav__item">
+                    <a href="#tickets" class="main-nav__link" data-view="tickets">Tickety</a>
+                </li>
+                <li class="main-nav__item">
+                    <a href="#calendar" class="main-nav__link" data-view="calendar">Kalendář</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <!-- Dashboard View -->
+        <section id="dashboard" class="view-section view-section--active" data-view="dashboard">
+            <h2 class="view-section__title">Dashboard</h2>
+            
+            <!-- Top Stats Row -->
+            <div class="dashboard-stats">
+                <article class="stat-card stat-card--glow stat-card--primary">
+                    <div class="stat-card__icon">📊</div>
+                    <h3 class="stat-card__title">Otevřené tickety</h3>
+                    <p class="stat-card__value" id="stat-open-tickets">0</p>
+                    <p class="stat-card__change" id="stat-open-change">+0%</p>
+                </article>
+                
+                <article class="stat-card stat-card--glow stat-card--success">
+                    <div class="stat-card__icon">✅</div>
+                    <h3 class="stat-card__title">Vyřešené tento měsíc</h3>
+                    <p class="stat-card__value" id="stat-resolved-month">0</p>
+                    <p class="stat-card__change" id="stat-resolved-change">+0%</p>
+                </article>
+                
+                <article class="stat-card stat-card--glow stat-card--warning">
+                    <div class="stat-card__icon">⚙️</div>
+                    <h3 class="stat-card__title">Rozpracované</h3>
+                    <p class="stat-card__value" id="stat-in-progress">0</p>
+                    <p class="stat-card__change" id="stat-progress-change">+0%</p>
+                </article>
+
+                <article class="stat-card stat-card--glow stat-card--info">
+                    <div class="stat-card__icon">⏱️</div>
+                    <h3 class="stat-card__title">Průměrná doba řešení</h3>
+                    <p class="stat-card__value" id="stat-avg-time">0h</p>
+                    <p class="stat-card__change" id="stat-avg-change">-0%</p>
+                </article>
+            </div>
+
+            <!-- Main Content Grid (Desktop) -->
+            <div class="dashboard-grid">
+                <!-- Left Column: Charts -->
+                <div class="dashboard-grid__left">
+                    <div class="dashboard-charts">
+                        <article class="chart-card chart-card--large">
+                            <h3 class="chart-card__title">Rozdělení podle stavu</h3>
+                            <div class="pie-chart" id="pie-chart-status">
+                                <svg class="pie-chart__svg" viewBox="0 0 100 100">
+                                    <!-- Bude vygenerováno pomocí JavaScriptu -->
+                                </svg>
+                                <div class="pie-chart__center">
+                                    <p class="pie-chart__value" id="pie-status-total">0</p>
+                                    <p class="pie-chart__label">Celkem</p>
+                                </div>
+                            </div>
+                            <div class="pie-chart__legend" id="pie-status-legend"></div>
+                        </article>
+
+                        <article class="chart-card chart-card--large">
+                            <h3 class="chart-card__title">Rozdělení podle priority</h3>
+                            <div class="pie-chart" id="pie-chart-priority">
+                                <svg class="pie-chart__svg" viewBox="0 0 100 100">
+                                    <!-- Bude vygenerováno pomocí JavaScriptu -->
+                                </svg>
+                                <div class="pie-chart__center">
+                                    <p class="pie-chart__value" id="pie-priority-total">0</p>
+                                    <p class="pie-chart__label">Celkem</p>
+                                </div>
+                            </div>
+                            <div class="pie-chart__legend" id="pie-priority-legend"></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Right Column: Recent Activity & Quick Stats -->
+                <div class="dashboard-grid__right">
+                    <article class="dashboard-widget">
+                        <header class="dashboard-widget__header">
+                            <h3 class="dashboard-widget__title">Nejčastější lokace</h3>
+                        </header>
+                        <div class="dashboard-widget__content">
+                            <ul class="location-list" id="top-locations">
+                                <!-- Bude načteno pomocí JavaScriptu -->
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-widget">
+                        <header class="dashboard-widget__header">
+                            <h3 class="dashboard-widget__title">Urgentní tickety</h3>
+                        </header>
+                        <div class="dashboard-widget__content">
+                            <div class="ticket-list ticket-list--compact" id="urgent-tickets">
+                                <!-- Bude načteno pomocí JavaScriptu -->
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-widget">
+                        <header class="dashboard-widget__header">
+                            <h3 class="dashboard-widget__title">Dnešní aktivity</h3>
+                        </header>
+                        <div class="dashboard-widget__content">
+                            <div class="activity-list" id="today-activities">
+                                <!-- Bude načteno pomocí JavaScriptu -->
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Bottom Section: In Progress Tickets -->
+            <section class="dashboard-section">
+                <header class="dashboard-section__header">
+                    <h3 class="dashboard-section__title">Rozpracované tickety</h3>
+                    <button class="btn btn--small btn--cyber-link" id="btn-view-all-tickets">
+                        <span class="btn__icon">→</span>
+                        Zobrazit všechny
+                    </button>
+                </header>
+                <div class="ticket-list" id="dashboard-ticket-list">
+                    <!-- Tickety budou načteny pomocí JavaScriptu -->
+                </div>
+            </section>
+        </section>
+
+        <!-- Tickets View -->
+        <section id="tickets" class="view-section" data-view="tickets">
+            <h2 class="view-section__title">Tickety</h2>
+            
+            <div class="tickets-controls">
+                <button class="btn btn--primary" id="btn-create-ticket" aria-label="Vytvořit nový ticket">
+                    <span class="btn__icon">+</span>
+                    Nový ticket
+                </button>
+                
+                <div class="tickets-filters">
+                    <input 
+                        type="search" 
+                        class="tickets-filters__search" 
+                        id="ticket-search" 
+                        placeholder="Hledat tickety..."
+                        aria-label="Vyhledat tickety"
+                    >
+                    
+                    <select class="tickets-filters__select" id="filter-status" aria-label="Filtrovat podle stavu">
+                        <option value="">Všechny stavy</option>
+                        <option value="open">Otevřené</option>
+                        <option value="in-progress">Rozpracované</option>
+                        <option value="resolved">Vyřešené</option>
+                    </select>
+                    
+                    <select class="tickets-filters__select" id="filter-priority" aria-label="Filtrovat podle priority">
+                        <option value="">Všechny priority</option>
+                        <option value="low">Nízká</option>
+                        <option value="normal">Normální</option>
+                        <option value="high">Vysoká</option>
+                        <option value="urgent">Urgentní</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="ticket-list" id="ticket-list">
+                <!-- Tickety budou načteny pomocí JavaScriptu -->
+            </div>
+        </section>
+
+        <!-- Calendar View -->
+        <section id="calendar" class="view-section" data-view="calendar">
+            <h2 class="view-section__title">Kalendář</h2>
+            
+            <div class="calendar-controls">
+                <button class="btn btn--icon" id="btn-calendar-prev" aria-label="Předchozí měsíc">
+                    <span class="btn__icon">‹</span>
+                </button>
+                <h3 class="calendar-controls__month" id="calendar-month-year">Leden 2026</h3>
+                <button class="btn btn--icon" id="btn-calendar-next" aria-label="Následující měsíc">
+                    <span class="btn__icon">›</span>
+                </button>
+            </div>
+
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Kalendář bude vygenerován pomocí JavaScriptu -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Ticket Form Modal -->
+    <dialog class="modal" id="ticket-form-modal" aria-labelledby="ticket-form-title">
+        <div class="modal__content">
+            <header class="modal__header">
+                <h2 class="modal__title" id="ticket-form-title">Nový ticket</h2>
+                <button class="modal__close-btn" id="btn-close-modal" aria-label="Zavřít formulář">
+                    <span class="modal__close-icon">×</span>
+                </button>
+            </header>
+            
+            <form class="ticket-form" id="ticket-form" novalidate>
+                <div class="ticket-form__field">
+                    <label for="ticket-title" class="ticket-form__label">
+                        Nadpis <span class="ticket-form__required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="ticket-title" 
+                        class="ticket-form__input" 
+                        name="title"
+                        required
+                        aria-required="true"
+                        placeholder="Krátký popis problému"
+                    >
+                </div>
+
+                <div class="ticket-form__field">
+                    <label for="ticket-description" class="ticket-form__label">
+                        Popis problému <span class="ticket-form__required">*</span>
+                    </label>
+                    <textarea 
+                        id="ticket-description" 
+                        class="ticket-form__textarea" 
+                        name="description"
+                        rows="4"
+                        required
+                        aria-required="true"
+                        placeholder="Detailní popis problému..."
+                    ></textarea>
+                </div>
+
+                <div class="ticket-form__row">
+                    <div class="ticket-form__field">
+                        <label for="ticket-location" class="ticket-form__label">
+                            Místnost / Lokace
+                        </label>
+                        <input 
+                            type="text" 
+                            id="ticket-location" 
+                            class="ticket-form__input" 
+                            name="location"
+                            placeholder="Např. Místnost 205"
+                        >
+                    </div>
+
+                    <div class="ticket-form__field">
+                        <label for="ticket-priority" class="ticket-form__label">
+                            Priorita
+                        </label>
+                        <select 
+                            id="ticket-priority" 
+                            class="ticket-form__select" 
+                            name="priority"
+                        >
+                            <option value="low">Nízká</option>
+                            <option value="normal" selected>Normální</option>
+                            <option value="high">Vysoká</option>
+                            <option value="urgent">Urgentní</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ticket-form__field">
+                    <label for="ticket-deadline" class="ticket-form__label">
+                        Termín / Deadline
+                    </label>
+                    <input 
+                        type="datetime-local" 
+                        id="ticket-deadline" 
+                        class="ticket-form__input" 
+                        name="deadline"
+                        aria-label="Datum a čas deadline"
+                    >
+                </div>
+
+                <div class="ticket-form__actions">
+                    <button type="button" class="btn btn--secondary" id="btn-cancel-ticket">
+                        Zrušit
+                    </button>
+                    <button type="submit" class="btn btn--primary">
+                        Vytvořit ticket
+                    </button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Ticket Detail Modal -->
+    <dialog class="modal" id="ticket-detail-modal" aria-labelledby="ticket-detail-title">
+        <div class="modal__content">
+            <header class="modal__header">
+                <h2 class="modal__title" id="ticket-detail-title">Detail ticketu</h2>
+                <button class="modal__close-btn" id="btn-close-detail-modal" aria-label="Zavřít detail">
+                    <span class="modal__close-icon">×</span>
+                </button>
+            </header>
+            
+            <div class="ticket-detail" id="ticket-detail-content">
+                <!-- Obsah bude načten pomocí JavaScriptu -->
+            </div>
+        </div>
+    </dialog>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+

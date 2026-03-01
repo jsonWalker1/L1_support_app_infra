@@ -1,0 +1,14 @@
+# Node
+node_modules/
+.env
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Ansible
+*.retry
+
+# OS
+.DS_Store

@@ -1,0 +1,10 @@
+---
+- hosts: web
+  become: yes
+  tasks:
+    - name: Install npm
+      apt:
+        name: npm
+        state: present
+
+

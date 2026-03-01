@@ -1,0 +1,28 @@
+// ============================================
+// Main SASS File
+// ============================================
+
+// Base
+@use 'base/variables' as *;
+@use 'base/mixins' as *;
+@use 'base/reset';
+@use 'base/background';
+
+// Layout
+@use 'layout/layout';
+
+// Components
+@use 'components/header';
+@use 'components/buttons';
+@use 'components/dashboard';
+@use 'components/tickets';
+@use 'components/ticket-card';
+@use 'components/calendar';
+@use 'components/form';
+@use 'components/modal';
+@use 'components/pie-chart';
+
+// ============================================
+// Global Styles
+// ============================================
+

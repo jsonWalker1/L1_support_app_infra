@@ -1,0 +1,27 @@
+---
+  - hosts: web
+    become: yes 
+    vars: 
+      db_name: l1_support 
+      db_user: appuser 
+      db_password: supersecret
+    tasks:
+      - name: Create database
+        become_user: postgres
+        community.postgresql.postgresql_db: 
+          name: "{{ db_name }}" 
+          state: present 
+          login_unix_socket: /var/run/postgresql
+      - name: Create database user 
+        become_user: postgres 
+        community.postgresql.postgresql_user: 
+          name: "{{ db_user }}" 
+          password: "{{ db_password }}" 
+          state: present 
+      - name: Grant privileges 
+        become_user: postgres 
+        community.postgresql.postgresql_privs: 
+          database: "{{ db_name }}" 
+          roles: "{{ db_user }}" 
+          privs: ALL 
+          type: database

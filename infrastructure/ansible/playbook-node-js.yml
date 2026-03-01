@@ -1,0 +1,46 @@
+---
+- hosts: web #instance kde se playbook spusti
+  become: yes #sudo 
+  tasks:
+    - name: mkdir for backend
+      file:
+        path: /home/tom/L1_support_app/backend
+        state: directory
+        owner: tom
+        group: tom
+        mode: '0755'
+
+    - name: push files
+      ansible.posix.synchronize:
+        src: /home/tom/GoogleDrive/testWeb/backend/
+        dest: /home/tom/L1_support_app/backend/
+        recursive: yes 
+
+    - name: Create daemon
+      copy:
+        dest: /etc/systemd/system/node-js.service
+        content: |
+          [Unit]
+          Description=My Node.js App
+          After=network.target
+
+          [Service]
+          ExecStart=/usr/bin/node /home/tom/L1_support_app/backend/server.js
+          Restart=always
+          User=tom
+          Environment=NODE_ENV=production
+          WorkingDirectory=/home/tom/L1_support_app/backend
+
+          [Install]
+          WantedBy=multi-user.target
+        owner: root
+        group: root
+        mode: '0644'
+    - name: Rel systemd
+      command: systemctl daemon-reload
+
+    - name: Start and enable Node.js
+      systemd:
+        name: node-js
+        state: started
+        enabled: yes

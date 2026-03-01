@@ -1,0 +1,25 @@
+// ============================================
+// Footer Component
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.app-footer {
+  background-color: $color-white;
+  border-top: 1px solid $color-gray-light;
+  padding: $spacing-lg;
+  margin-top: auto;
+  
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.app-footer__text {
+  text-align: center;
+  color: $color-gray;
+  font-size: $font-size-small;
+  margin: 0;
+}
+

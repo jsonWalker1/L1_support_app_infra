@@ -1,0 +1,40 @@
+// ============================================
+// Layout Styles
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.app-main {
+  min-height: 100vh;
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  color: $color-gray;
+  
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.view-section {
+  display: none;
+  
+  &.view-section--active {
+    display: block;
+  }
+}
+
+.view-section__title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-gray;
+  margin-bottom: $spacing-lg;
+  
+  @include mobile {
+    font-size: $font-size-large;
+    margin-bottom: $spacing-md;
+  }
+}

@@ -1,0 +1,143 @@
+// ============================================
+// Modal Component
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use 'sass:color';
+
+.modal {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 90vw;
+  width: 100%;
+  max-height: 90vh;
+  
+  @include tablet {
+    max-width: 600px;
+  }
+  
+  &::backdrop {
+    background-color: rgba($color-black, 0.5);
+    backdrop-filter: blur(2px);
+  }
+}
+
+.modal__content {
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-xl, $glow-cyan;
+  max-height: 90vh;
+  overflow-y: auto;
+  
+  @include mobile {
+    border-radius: $border-radius-md;
+    max-height: 95vh;
+  }
+}
+
+.modal__header {
+  @include flex-between;
+  align-items: center;
+  padding: $spacing-lg;
+  border-bottom: 1px solid $color-gray-light;
+  position: sticky;
+  top: 0;
+  background-color: $color-white;
+  z-index: 1;
+  
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.modal__title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-gray-dark;
+  margin: 0;
+  
+  @include mobile {
+    font-size: $font-size-large;
+  }
+}
+
+.modal__close-btn {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: $color-gray;
+  border-radius: $border-radius-sm;
+  transition: background-color $transition-base, color $transition-base;
+  
+  &:hover {
+    background-color: $color-gray-light;
+    color: $color-gray-dark;
+  }
+  
+  &:active {
+    background-color: color.adjust($color-gray-light, $lightness: -5%);
+  }
+}
+
+.modal__close-icon {
+  font-size: $font-size-xl;
+  line-height: 1;
+  font-weight: $font-weight-bold;
+}
+
+.modal__body {
+  padding: $spacing-lg;
+  
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+// Ticket detail modal specific styles
+.ticket-detail {
+  @include flex-column;
+  gap: $spacing-lg;
+}
+
+.ticket-detail__section {
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+.ticket-detail__label {
+  font-size: $font-size-small;
+  font-weight: $font-weight-bold;
+  color: $color-gray;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ticket-detail__value {
+  font-size: $font-size-base;
+  color: $color-gray-dark;
+  line-height: 1.6;
+}
+
+.ticket-detail__actions {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $color-gray-light;
+  
+  @include mobile {
+    flex-direction: column;
+    
+    .btn {
+      width: 100%;
+    }
+  }
+}
+

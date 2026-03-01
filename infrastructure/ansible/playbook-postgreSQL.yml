@@ -1,0 +1,25 @@
+---
+  - hosts: web
+    become: yes
+    tasks:
+      - name: apt install postgeSQL
+        apt: 
+          name: 
+            - postgresql 
+            - postgresql-contrib
+          state: present
+          update-cache: yes
+
+      - name: apt install psycopg2 dependency
+        apt:
+          name: python3-psycopg2
+          state: present
+
+      - name: Ensure postgeSQL running
+        service:
+          name: postgresql
+          state: started
+          enabled: yes
+
+
+

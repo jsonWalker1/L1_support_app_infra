@@ -1,0 +1,34 @@
+{
+  "name": "l1-support-manager",
+  "version": "1.0.0",
+  "description": "Pracovní nástroj pro L1 support pracovníka pro správu ticketů",
+  "type": "module",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "node --watch backend/server.js",
+    "start": "node backend/server.js",
+    "dev:backend": "node --watch backend/server.js",
+    "start:backend": "node backend/server.js",
+    "sass": "sass scss/main.scss styles/main.css",
+    "sass:watch": "sass --watch scss/main.scss:styles/main.css",
+    "db:setup": "psql -f sql/schema.sql",
+    "db:seed": "psql -f sql/seed.sql"
+  },
+  "keywords": [
+    "support",
+    "tickets",
+    "helpdesk",
+    "l1"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pg": "^8.11.3",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "sass": "^1.69.5"
+  }
+}
+

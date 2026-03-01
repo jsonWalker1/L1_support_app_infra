@@ -1,0 +1,22 @@
+---
+  - hosts: web
+    become: yes
+    vars: 
+      db_name: l1_support
+    tasks:
+      - name: Copy seed.sql
+        copy:
+          src: /home/tom/GoogleDrive/testWeb/repo/SQL/seed.sql
+          dest: /tmp/seed.sql
+          mode: '0644'
+      - name: Check if tickets table has data
+        become_user: postgres
+        community.postgresql.postgresql_query:
+          db: "{{ db_name }}"
+          query: "SELECT COUNT(*) FROM tickets;"
+          login_unix_socket: /var/run/postgresql
+        register: ticket_count
+      - name: Apply seed if table empty
+        become_user: postgres
+        command: psql -d {{ db_name }} -f /tmp/seed.sql
+        when: ticket_count.query_result[0].count|int == 0

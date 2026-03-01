@@ -1,0 +1,151 @@
+// ============================================
+// Button Component
+// ============================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.btn {
+  @include button-variant($color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  
+  @include mobile {
+    padding: $spacing-md;
+    font-size: $font-size-base;
+  }
+}
+
+.btn__icon {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+// Button variants
+.btn--primary {
+  @include button-variant($color-cyber-blue);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  
+  &:hover {
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.5), $glow-cyan;
+  }
+}
+
+.btn--secondary {
+  @include button-variant($color-gray, $color-gray-dark);
+  border: 1px solid $color-gray;
+  
+  &:hover {
+    background-color: $color-gray-light;
+    border-color: $color-gray;
+  }
+}
+
+.btn--cyber-link {
+  background: transparent;
+  color: $color-cyber-blue;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  padding: $spacing-xs $spacing-md;
+  font-size: $font-size-small;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  transition: all $transition-base;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+    transition: left $transition-slow;
+  }
+  
+  &:hover {
+    color: $color-cyber-blue;
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.4), inset 0 0 15px rgba(0, 212, 255, 0.1);
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+    transform: translateX(2px);
+    
+    &::before {
+      left: 100%;
+    }
+    
+    .btn__icon {
+      transform: translateX(3px);
+    }
+  }
+  
+  &:active {
+    transform: translateX(1px);
+  }
+  
+  .btn__icon {
+    transition: transform $transition-base;
+    display: inline-block;
+  }
+}
+
+.btn--success {
+  @include button-variant($color-success);
+}
+
+.btn--danger {
+  @include button-variant($color-error);
+}
+
+.btn--warning {
+  @include button-variant($color-warning);
+}
+
+.btn--icon {
+  @include button-variant(transparent, $color-gray-dark);
+  padding: $spacing-sm;
+  min-width: auto;
+  width: auto;
+  
+  &:hover {
+    background-color: $color-gray-light;
+  }
+}
+
+// Button sizes
+.btn--small {
+  padding: $spacing-xs $spacing-sm;
+  font-size: $font-size-small;
+}
+
+.btn--large {
+  padding: $spacing-md $spacing-lg;
+  font-size: $font-size-large;
+}
+
+// Full width button
+.btn--full {
+  width: 100%;
+}
+
+// Button with icon only
+.btn--icon-only {
+  padding: $spacing-sm;
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+  
+  .btn__icon {
+    margin: 0;
+  }
+}
+
