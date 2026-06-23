@@ -44,14 +44,4 @@ npm run dev:backend
 npm start
 ```
 
-## Environment Variables
-
-Potřebné pro Railway:
-- `PGUSER` - PostgreSQL username
-- `POSTGRES_PASSWORD` - PostgreSQL password
-- `RAILWAY_TCP_PROXY_DOMAIN` - Railway TCP proxy domain
-- `RAILWAY_TCP_PROXY_PORT` - Railway TCP proxy port
-- `PGDATABASE` - Database name
-- `PORT` - Server port (Railway automaticky nastaví)
-- `NODE_ENV` - Environment (development/production)
 
