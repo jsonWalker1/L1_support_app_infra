@@ -3,11 +3,11 @@
 // ============================================
 
 /**
- * Vytvoření koláčového grafu
- * @param {string} containerId - ID kontejneru pro graf
- * @param {Array} data - Data ve formátu [{label, value, color}]
- * @param {string} totalId - ID elementu pro zobrazení celkového počtu
- * @param {string} legendId - ID kontejneru pro legendu
+ * Creates a pie chart
+ * @param {string} containerId - ID of the chart container
+ * @param {Array} data - Data as [{label, value, color}]
+ * @param {string} totalId - ID of the element that shows the total
+ * @param {string} legendId - ID of the legend container
  */
 export function createPieChart(containerId, data, totalId, legendId) {
   const container = document.getElementById(containerId);
@@ -17,18 +17,18 @@ export function createPieChart(containerId, data, totalId, legendId) {
   
   if (!svg || !totalEl || !legendEl) return;
   
-  // Vypočítání celkového počtu
+  // Total count
   const total = data.reduce((sum, item) => sum + item.value, 0);
   totalEl.textContent = total;
   
-  // Pokud není žádná data, zobraz prázdný graf
+  // Without data, show an empty chart
   if (total === 0) {
     svg.innerHTML = '<circle cx="50" cy="50" r="45" fill="rgba(142, 154, 175, 0.1)" stroke="rgba(142, 154, 175, 0.3)" stroke-width="2"/>';
-    legendEl.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5);">Žádná data</p>';
+    legendEl.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5);">No data</p>';
     return;
   }
   
-  // Vypočítání úhlů pro každý segment
+  // Angles of each segment
   let currentAngle = 0;
   const radius = 45;
   const centerX = 50;
@@ -42,7 +42,7 @@ export function createPieChart(containerId, data, totalId, legendId) {
     const startAngle = currentAngle;
     const endAngle = currentAngle + angle;
     
-    // Vytvoření SVG path pro segment
+    // SVG path of a segment
     const startRad = (startAngle * Math.PI) / 180;
     const endRad = (endAngle * Math.PI) / 180;
     
@@ -71,7 +71,7 @@ export function createPieChart(containerId, data, totalId, legendId) {
     currentAngle = endAngle;
   });
   
-  // Vykreslení segmentů - pouze pokud jsou nějaká data
+  // Render the segments, only if there is any data
   if (segments.length > 0) {
     svg.innerHTML = segments.map((segment, index) => `
       <path
@@ -85,7 +85,7 @@ export function createPieChart(containerId, data, totalId, legendId) {
       />
     `).join('');
     
-    // Vytvoření legendy
+    // Legend
     legendEl.innerHTML = segments.map(segment => `
       <div class="pie-chart__legend-item">
         <span class="pie-chart__legend-color" style="background-color: ${segment.color}; color: ${segment.color};"></span>
@@ -93,12 +93,12 @@ export function createPieChart(containerId, data, totalId, legendId) {
       </div>
     `).join('');
   } else {
-    // Pokud nejsou data, zobraz placeholder
+    // Without data, show a placeholder
     svg.innerHTML = '<circle cx="50" cy="50" r="45" fill="rgba(142, 154, 175, 0.1)" stroke="rgba(142, 154, 175, 0.3)" stroke-width="2"/>';
-    legendEl.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5); font-size: 0.875rem;">Žádná data</p>';
+    legendEl.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5); font-size: 0.875rem;">No data</p>';
   }
   
-  // Přidání CSS animace pro segmenty
+  // CSS animation of the segments
   if (!document.getElementById('pie-chart-animations')) {
     const style = document.createElement('style');
     style.id = 'pie-chart-animations';
@@ -119,22 +119,22 @@ export function createPieChart(containerId, data, totalId, legendId) {
 }
 
 /**
- * Vytvoření pie chart pro status ticketů
+ * Creates the pie chart of ticket statuses
  */
 export function createStatusPieChart(stats) {
   const data = [
     {
-      label: 'Otevřené',
+      label: 'Open',
       value: stats.open_tickets || 0,
       color: '#00d4ff' // cyan
     },
     {
-      label: 'Rozpracované',
+      label: 'In progress',
       value: stats.in_progress_tickets || 0,
       color: '#ff6b35' // orange
     },
     {
-      label: 'Vyřešené',
+      label: 'Resolved',
       value: stats.total_resolved || 0,
       color: '#39ff14' // green
     }
@@ -144,7 +144,7 @@ export function createStatusPieChart(stats) {
 }
 
 /**
- * Vytvoření pie chart pro priority ticketů
+ * Creates the pie chart of ticket priorities
  */
 export function createPriorityPieChart(tickets) {
   const priorityCounts = {
@@ -162,22 +162,22 @@ export function createPriorityPieChart(tickets) {
   
   const data = [
     {
-      label: 'Nízká',
+      label: 'Low',
       value: priorityCounts.low,
       color: '#39ff14' // green
     },
     {
-      label: 'Normální',
+      label: 'Normal',
       value: priorityCounts.normal,
       color: '#00d4ff' // cyan
     },
     {
-      label: 'Vysoká',
+      label: 'High',
       value: priorityCounts.high,
       color: '#ff6b35' // orange
     },
     {
-      label: 'Urgentní',
+      label: 'Urgent',
       value: priorityCounts.urgent,
       color: '#ff006e' // pink
     }

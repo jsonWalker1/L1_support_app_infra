@@ -2,7 +2,7 @@
 -- L1 Support Manager - Database Schema
 -- ============================================
 
--- Tabulka pro tickety
+-- Tickets
 CREATE TABLE IF NOT EXISTS tickets (
     id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -16,17 +16,17 @@ CREATE TABLE IF NOT EXISTS tickets (
     notes TEXT
 );
 
--- Indexy pro rychlé vyhledávání
+-- Indexes for faster lookups
 CREATE INDEX IF NOT EXISTS idx_tickets_status ON tickets(status);
 CREATE INDEX IF NOT EXISTS idx_tickets_priority ON tickets(priority);
 CREATE INDEX IF NOT EXISTS idx_tickets_created_at ON tickets(created_at);
 CREATE INDEX IF NOT EXISTS idx_tickets_deadline ON tickets(deadline);
 CREATE INDEX IF NOT EXISTS idx_tickets_location ON tickets(location);
 
--- Full-text search index pro vyhledávání v nadpisu a popisu
+-- Full-text search index for the title and description
 CREATE INDEX IF NOT EXISTS idx_tickets_search ON tickets USING gin(to_tsvector('simple', title || ' ' || description));
 
--- Trigger pro automatickou aktualizaci updated_at
+-- Trigger that keeps updated_at current
 CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -41,7 +41,7 @@ CREATE TRIGGER update_tickets_updated_at
     FOR EACH ROW 
     EXECUTE FUNCTION update_updated_at_column();
 
--- Tabulka pro kalendářové události (volitelné, pokud chceš oddělit od ticketů)
+-- Calendar events (optional, if you want them separate from tickets)
 CREATE TABLE IF NOT EXISTS calendar_events (
     id SERIAL PRIMARY KEY,
     ticket_id INTEGER REFERENCES tickets(id) ON DELETE CASCADE,
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS calendar_events (
 CREATE INDEX IF NOT EXISTS idx_calendar_events_date ON calendar_events(event_date);
 CREATE INDEX IF NOT EXISTS idx_calendar_events_ticket_id ON calendar_events(ticket_id);
 
--- View pro dashboard statistiky
+-- View with dashboard statistics
 CREATE OR REPLACE VIEW dashboard_stats AS
 SELECT 
     COUNT(*) FILTER (WHERE status = 'open') AS open_tickets,
@@ -62,7 +62,7 @@ SELECT
     COUNT(*) FILTER (WHERE status = 'resolved') AS total_resolved
 FROM tickets;
 
--- View pro tickety s kalendářovými událostmi
+-- View with tickets and their calendar events
 CREATE OR REPLACE VIEW tickets_with_events AS
 SELECT 
     t.*,

@@ -6,7 +6,7 @@ import { getPool } from '../config/database.js';
 import { validateTicket } from '../middleware/validation.js';
 
 /**
- * Získání všech ticketů s volitelnými filtry
+ * Returns all tickets, with optional filters
  */
 export async function getTickets(req, res, next) {
   try {
@@ -17,21 +17,21 @@ export async function getTickets(req, res, next) {
     const values = [];
     let paramIndex = 1;
     
-    // Filtrování podle statusu
+    // Filter by status
     if (status) {
       query += ` AND status = $${paramIndex}`;
       values.push(status);
       paramIndex++;
     }
     
-    // Filtrování podle priority
+    // Filter by priority
     if (priority) {
       query += ` AND priority = $${paramIndex}`;
       values.push(priority);
       paramIndex++;
     }
     
-    // Filtrování podle lokace
+    // Filter by location
     if (location) {
       query += ` AND location ILIKE $${paramIndex}`;
       values.push(`%${location}%`);
@@ -45,10 +45,10 @@ export async function getTickets(req, res, next) {
       paramIndex++;
     }
     
-    // Řazení
+    // Sorting
     query += ' ORDER BY created_at DESC';
     
-    // Limit a offset
+    // Limit and offset
     query += ` LIMIT $${paramIndex}`;
     values.push(parseInt(limit, 10));
     paramIndex++;
@@ -69,7 +69,7 @@ export async function getTickets(req, res, next) {
 }
 
 /**
- * Získání ticketu podle ID
+ * Returns one ticket by ID
  */
 export async function getTicketById(req, res, next) {
   try {
@@ -95,7 +95,7 @@ export async function getTicketById(req, res, next) {
 }
 
 /**
- * Vytvoření nového ticketu
+ * Creates a ticket
  */
 export async function createTicket(req, res, next) {
   try {
@@ -142,7 +142,7 @@ export async function createTicket(req, res, next) {
 }
 
 /**
- * Aktualizace ticketu
+ * Updates a ticket
  */
 export async function updateTicket(req, res, next) {
   try {
@@ -150,7 +150,7 @@ export async function updateTicket(req, res, next) {
     const { id } = req.params;
     const updateData = req.body;
     
-    // Chybějící povinná pole doplníme, ať se kontrolují jen odeslaná data
+    // Fill in missing required fields, so only the submitted data is checked
     const validation = validateTicket({ title: '-', description: '-', ...updateData });
     if (!validation.valid) {
       return res.status(400).json({
@@ -167,7 +167,7 @@ export async function updateTicket(req, res, next) {
     const values = [];
     let paramIndex = 1;
     
-    // Sestavení SET části dotazu
+    // Build the SET part of the query
     for (const field of allowedFields) {
       if (Object.hasOwn(updateData, field)) {
         updates.push(`${field} = $${paramIndex}`);
@@ -212,7 +212,7 @@ export async function updateTicket(req, res, next) {
 }
 
 /**
- * Smazání ticketu
+ * Deletes a ticket
  */
 export async function deleteTicket(req, res, next) {
   try {

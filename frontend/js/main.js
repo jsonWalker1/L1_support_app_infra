@@ -10,7 +10,7 @@ import { createStatusPieChart, createPriorityPieChart } from './modules/charts/p
 // ============================================
 
 /**
- * Přepínání mezi view sekcemi (Dashboard, Tickets, Calendar)
+ * Switches between the views (Dashboard, Tickets, Calendar)
  */
 function initViewSwitching() {
   const navLinks = document.querySelectorAll('.main-nav__link');
@@ -19,37 +19,37 @@ function initViewSwitching() {
     link.addEventListener('click', (e) => {
       const targetView = link.getAttribute('data-view');
       
-      // Pokud je to Dashboard, prostě refreshni stránku
+      // The dashboard simply reloads the page
       if (targetView === 'dashboard') {
         e.preventDefault();
         window.location.reload();
         return;
       }
       
-      // Pro ostatní view použij normální přepínání
+      // Other views are switched without a reload
       e.preventDefault();
       
-      // Najdi cílovou sekci
+      // Find the target section
       const targetSection = document.querySelector(`.view-section[data-view="${targetView}"]`);
       if (!targetSection) {
         console.error(`View section not found: ${targetView}`);
         return;
       }
       
-      // Odstranění aktivního stavu ze všech odkazů
+      // Remove the active state from all links
       navLinks.forEach(navLink => {
         navLink.classList.remove('main-nav__link--active');
       });
       
-      // Přidání aktivního stavu na kliknutý odkaz
+      // Mark the clicked link as active
       link.classList.add('main-nav__link--active');
       
-      // Skrytí všech view sekcí
+      // Hide all views
       document.querySelectorAll('.view-section').forEach(section => {
         section.classList.remove('view-section--active');
       });
       
-      // Zobrazení cílové sekce
+      // Show the target view
       targetSection.classList.add('view-section--active');
     });
   });
@@ -60,7 +60,7 @@ function initViewSwitching() {
 // ============================================
 
 /**
- * Inicializace mobilního menu
+ * Sets up the mobile menu
  */
 function initMobileMenu() {
   const menuBtn = document.querySelector('.app-header__menu-btn');
@@ -79,7 +79,7 @@ function initMobileMenu() {
 // ============================================
 
 /**
- * Inicializace formuláře pro vytvoření ticketu
+ * Sets up the form for a new ticket
  */
 function initTicketForm() {
   const createBtn = document.getElementById('btn-create-ticket');
@@ -88,14 +88,14 @@ function initTicketForm() {
   const closeBtn = document.getElementById('btn-close-modal');
   const cancelBtn = document.getElementById('btn-cancel-ticket');
   
-  // Otevření modalu
+  // Open the modal
   if (createBtn && formModal) {
     createBtn.addEventListener('click', () => {
       formModal.showModal();
     });
   }
   
-  // Zavření modalu
+  // Close the modal
   const closeModal = () => {
     if (formModal) {
       formModal.close();
@@ -113,7 +113,7 @@ function initTicketForm() {
     cancelBtn.addEventListener('click', closeModal);
   }
   
-  // Zavření při kliknutí mimo modal
+  // Close on a click outside the modal
   if (formModal) {
     formModal.addEventListener('click', (e) => {
       if (e.target === formModal) {
@@ -122,18 +122,18 @@ function initTicketForm() {
     });
   }
   
-  // Odeslání formuláře
+  // Submit the form
   if (ticketForm) {
     ticketForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       
-      // Validace formuláře
+      // Validate the form
       if (!ticketForm.checkValidity()) {
         ticketForm.reportValidity();
         return;
       }
       
-      // Získání dat z formuláře
+      // Read the form data
       const formData = new FormData(ticketForm);
       const ticketData = {
         title: formData.get('title'),
@@ -148,10 +148,10 @@ function initTicketForm() {
         closeModal();
         loadTickets();
         loadDashboardStats();
-        showNotification('Ticket byl úspěšně vytvořen', 'success');
+        showNotification('Ticket created', 'success');
       } catch (error) {
         console.error('Error creating ticket:', error);
-        showNotification('Ticket se nepodařilo vytvořit', 'error');
+        showNotification('The ticket could not be created', 'error');
       }
     });
   }
@@ -162,7 +162,7 @@ function initTicketForm() {
 // ============================================
 
 /**
- * Načtení a zobrazení ticketů
+ * Loads and shows the tickets
  */
 async function loadTickets() {
   const ticketList = document.getElementById('ticket-list');
@@ -182,24 +182,24 @@ async function loadTickets() {
     renderTickets(inProgressTickets, dashboardList);
   } catch (error) {
     console.error('Error loading tickets:', error);
-    showNotification('Chyba při načítání ticketů', 'error');
+    showNotification('Tickets could not be loaded', 'error');
   }
 }
 
 /**
- * Vykreslení seznamu ticketů
+ * Renders the list of tickets
  */
 function renderTickets(tickets, container) {
   if (!container) return;
   
   if (tickets.length === 0) {
-    container.innerHTML = '<p class="ticket-list__empty">Žádné tickety</p>';
+    container.innerHTML = '<p class="ticket-list__empty">No tickets</p>';
     return;
   }
   
   container.innerHTML = tickets.map(ticket => createTicketCard(ticket)).join('');
   
-  // Přidání event listenerů na ticket karty
+  // Add event listeners to the ticket cards
   container.querySelectorAll('.ticket-card').forEach(card => {
     card.addEventListener('click', () => {
       const ticketId = card.getAttribute('data-ticket-id');
@@ -211,7 +211,7 @@ function renderTickets(tickets, container) {
 }
 
 /**
- * Vytvoření HTML pro ticket kartu
+ * Creates the HTML of a ticket card
  */
 function createTicketCard(ticket) {
   const priorityClass = `ticket-card--priority-${ticket.priority}`;
@@ -220,7 +220,7 @@ function createTicketCard(ticket) {
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleDateString('cs-CZ', {
+    return date.toLocaleDateString('en-GB', {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric'
@@ -230,23 +230,23 @@ function createTicketCard(ticket) {
   const formatTime = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleTimeString('cs-CZ', {
+    return date.toLocaleTimeString('en-GB', {
       hour: '2-digit',
       minute: '2-digit'
     });
   };
   
   const priorityLabels = {
-    low: 'Nízká',
-    normal: 'Normální',
-    high: 'Vysoká',
-    urgent: 'Urgentní'
+    low: 'Low',
+    normal: 'Normal',
+    high: 'High',
+    urgent: 'Urgent'
   };
   
   const statusLabels = {
-    'open': 'Otevřený',
-    'in-progress': 'Rozpracovaný',
-    'resolved': 'Vyřešený'
+    'open': 'Open',
+    'in-progress': 'In progress',
+    'resolved': 'Resolved'
   };
   
   return `
@@ -287,7 +287,7 @@ function createTicketCard(ticket) {
 // ============================================
 
 /**
- * Zobrazení detailu ticketu
+ * Shows the ticket detail
  */
 async function showTicketDetail(ticketId) {
   const detailModal = document.getElementById('ticket-detail-modal');
@@ -298,7 +298,7 @@ async function showTicketDetail(ticketId) {
   try {
     const ticket = await getTicketById(ticketId);
     
-    // Vykreslení detailu
+    // Render the detail
     detailContent.innerHTML = createTicketDetail(ticket);
     detailModal.showModal();
     
@@ -315,58 +315,58 @@ async function showTicketDetail(ticketId) {
           loadDashboardStats();
         } catch (error) {
           console.error('Error updating ticket:', error);
-          showNotification('Stav se nepodařilo změnit', 'error');
+          showNotification('The status could not be changed', 'error');
         }
       };
     });
   } catch (error) {
     console.error('Error loading ticket detail:', error);
-    showNotification('Chyba při načítání detailu ticketu', 'error');
+    showNotification('Ticket detail could not be loaded', 'error');
   }
 }
 
 /**
- * Vytvoření HTML pro detail ticketu
+ * Creates the HTML of the ticket detail
  */
 function createTicketDetail(ticket) {
   const priorityLabels = {
-    low: 'Nízká',
-    normal: 'Normální',
-    high: 'Vysoká',
-    urgent: 'Urgentní'
+    low: 'Low',
+    normal: 'Normal',
+    high: 'High',
+    urgent: 'Urgent'
   };
   
   const statusLabels = {
-    'open': 'Otevřený',
-    'in-progress': 'Rozpracovaný',
-    'resolved': 'Vyřešený'
+    'open': 'Open',
+    'in-progress': 'In progress',
+    'resolved': 'Resolved'
   };
   
   return `
     <div class="ticket-detail">
       <div class="ticket-detail__section">
-        <span class="ticket-detail__label">Nadpis</span>
+        <span class="ticket-detail__label">Title</span>
         <p class="ticket-detail__value">${escapeHtml(ticket.title)}</p>
       </div>
       
       <div class="ticket-detail__section">
-        <span class="ticket-detail__label">Popis</span>
+        <span class="ticket-detail__label">Description</span>
         <p class="ticket-detail__value">${escapeHtml(ticket.description)}</p>
       </div>
       
       <div class="ticket-detail__section">
-        <span class="ticket-detail__label">Priorita</span>
+        <span class="ticket-detail__label">Priority</span>
         <p class="ticket-detail__value">${priorityLabels[ticket.priority] || ticket.priority}</p>
       </div>
       
       <div class="ticket-detail__section">
-        <span class="ticket-detail__label">Stav</span>
+        <span class="ticket-detail__label">Status</span>
         <p class="ticket-detail__value">${statusLabels[ticket.status] || ticket.status}</p>
       </div>
       
       ${ticket.location ? `
         <div class="ticket-detail__section">
-          <span class="ticket-detail__label">Lokace</span>
+          <span class="ticket-detail__label">Location</span>
           <p class="ticket-detail__value">${escapeHtml(ticket.location)}</p>
         </div>
       ` : ''}
@@ -374,12 +374,12 @@ function createTicketDetail(ticket) {
       ${ticket.deadline ? `
         <div class="ticket-detail__section">
           <span class="ticket-detail__label">Deadline</span>
-          <p class="ticket-detail__value">${new Date(ticket.deadline).toLocaleString('cs-CZ')}</p>
+          <p class="ticket-detail__value">${new Date(ticket.deadline).toLocaleString('en-GB')}</p>
         </div>
       ` : ''}
       
       <div class="ticket-detail__actions">
-        <button class="btn btn--secondary" data-action="close">Zavřít</button>
+        <button class="btn btn--secondary" data-action="close">Close</button>
         ${Object.entries(statusLabels)
           .filter(([status]) => status !== ticket.status)
           .map(([status, label]) => `<button class="btn btn--primary" data-status="${status}">${label}</button>`)
@@ -394,7 +394,7 @@ function createTicketDetail(ticket) {
 // ============================================
 
 /**
- * Inicializace filtrů pro tickety
+ * Sets up the ticket filters
  */
 function initFilters() {
   const searchInput = document.getElementById('ticket-search');
@@ -421,7 +421,7 @@ function initFilters() {
 // ============================================
 
 /**
- * Načtení dashboard statistik
+ * Loads the dashboard statistics
  */
 async function loadDashboardStats() {
   try {
@@ -447,13 +447,13 @@ async function loadDashboardStats() {
 }
 
 /**
- * Načtení nejčastějších lokací
+ * Loads the most common locations
  */
 function loadTopLocations(tickets) {
   const locationList = document.getElementById('top-locations');
   if (!locationList) return;
   
-  // Počítání lokací
+  // Count the locations
   const locationCounts = {};
   tickets.forEach(ticket => {
     if (ticket.location) {
@@ -461,13 +461,13 @@ function loadTopLocations(tickets) {
     }
   });
   
-  // Seřazení podle počtu
+  // Sort by count
   const sortedLocations = Object.entries(locationCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
   
   if (sortedLocations.length === 0) {
-    locationList.innerHTML = '<li class="location-list__item"><span class="location-list__name">Žádná data</span></li>';
+    locationList.innerHTML = '<li class="location-list__item"><span class="location-list__name">No data</span></li>';
     return;
   }
   
@@ -480,7 +480,7 @@ function loadTopLocations(tickets) {
 }
 
 /**
- * Načtení urgentních ticketů
+ * Loads the urgent tickets
  */
 function loadUrgentTickets(tickets) {
   const urgentList = document.getElementById('urgent-tickets');
@@ -491,13 +491,13 @@ function loadUrgentTickets(tickets) {
     .slice(0, 5);
   
   if (urgentTickets.length === 0) {
-    urgentList.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5); padding: 1rem; text-align: center;">Žádné urgentní tickety</p>';
+    urgentList.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5); padding: 1rem; text-align: center;">No urgent tickets</p>';
     return;
   }
   
   urgentList.innerHTML = urgentTickets.map(ticket => createTicketCard(ticket)).join('');
   
-  // Přidání event listenerů
+  // Add event listeners
   urgentList.querySelectorAll('.ticket-card').forEach(card => {
     card.addEventListener('click', () => {
       const ticketId = card.getAttribute('data-ticket-id');
@@ -509,7 +509,7 @@ function loadUrgentTickets(tickets) {
 }
 
 /**
- * Načtení dnešních aktivit
+ * Loads today's activity
  */
 function loadTodayActivities(tickets) {
   const activityList = document.getElementById('today-activities');
@@ -521,12 +521,12 @@ function loadTodayActivities(tickets) {
     .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
     .slice(0, 5)
     .map(ticket => ({
-      time: new Date(ticket.updated_at).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' }),
-      text: `${ticket.created_at === ticket.updated_at ? 'Nový ticket' : 'Upraven ticket'} #${ticket.id}: ${ticket.title}`
+      time: new Date(ticket.updated_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+      text: `${ticket.created_at === ticket.updated_at ? 'New ticket' : 'Updated ticket'} #${ticket.id}: ${ticket.title}`
     }));
   
   if (todayActivities.length === 0) {
-    activityList.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5); padding: 1rem; text-align: center;">Žádné aktivity dnes</p>';
+    activityList.innerHTML = '<p style="color: rgba(142, 154, 175, 0.5); padding: 1rem; text-align: center;">No activity today</p>';
     return;
   }
   
@@ -543,7 +543,7 @@ function loadTodayActivities(tickets) {
 // ============================================
 
 /**
- * Inicializace kalendáře
+ * Sets up the calendar
  */
 function initCalendar() {
   let currentDate = new Date();
@@ -554,20 +554,20 @@ function initCalendar() {
     
     if (!calendarGrid) return;
     
-    // Aktualizace měsíce a roku
+    // Update the month and year
     if (monthYearEl) {
       const monthNames = [
-        'Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen',
-        'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
       ];
       monthYearEl.textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
     }
     
-    // TODO: Vykreslit kalendář
-    calendarGrid.innerHTML = '<p>Kalendář bude implementován později</p>';
+    // TODO: render the calendar
+    calendarGrid.innerHTML = '<p>The calendar is not implemented yet</p>';
   };
   
-  // Navigace v kalendáři
+  // Calendar navigation
   const prevBtn = document.getElementById('btn-calendar-prev');
   const nextBtn = document.getElementById('btn-calendar-next');
   
@@ -585,7 +585,7 @@ function initCalendar() {
     });
   }
   
-  // Prvotní vykreslení
+  // First render
   renderCalendar();
 }
 
@@ -594,7 +594,7 @@ function initCalendar() {
 // ============================================
 
 /**
- * Escape HTML pro bezpečné zobrazení textu
+ * Escapes HTML so text can be shown safely
  */
 function escapeHtml(text) {
   const div = document.createElement('div');
@@ -603,7 +603,7 @@ function escapeHtml(text) {
 }
 
 /**
- * Debounce funkce pro optimalizaci
+ * Debounce, so a function does not run too often
  */
 function debounce(func, wait) {
   let timeout;
@@ -618,12 +618,12 @@ function debounce(func, wait) {
 }
 
 /**
- * Zobrazení notifikace
+ * Shows a notification
  */
 function showNotification(message, type = 'info') {
-  // TODO: Implementovat notifikační systém
+  // TODO: add a notification component
   console.log(`[${type.toUpperCase()}] ${message}`);
-  alert(message); // Prozatímní řešení
+  alert(message); // Temporary solution
 }
 
 // ============================================
@@ -631,23 +631,23 @@ function showNotification(message, type = 'info') {
 // ============================================
 
 /**
- * Inicializace aplikace po načtení DOM
+ * Starts the app once the DOM is ready
  */
 document.addEventListener('DOMContentLoaded', () => {
   console.log('L1 Support Manager initialized');
   
-  // Inicializace všech komponent
+  // Set up all components
   initViewSwitching();
   initMobileMenu();
   initTicketForm();
   initFilters();
   initCalendar();
   
-  // Event listener pro "Zobrazit všechny" tlačítko
+  // "Show all" button
   const viewAllBtn = document.getElementById('btn-view-all-tickets');
   if (viewAllBtn) {
     viewAllBtn.addEventListener('click', () => {
-      // Přepnutí na Tickets view
+      // Switch to the Tickets view
       const ticketsLink = document.querySelector('[data-view="tickets"]');
       if (ticketsLink) {
         ticketsLink.click();
@@ -655,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   
-  // Načtení dat
+  // Load the data
   loadTickets();
   loadDashboardStats();
 });

@@ -3,7 +3,7 @@
 // ============================================
 
 /**
- * Validace ticket dat
+ * Validates ticket data
  * @param {Object} data - Ticket data
  * @returns {Object} { valid: boolean, errors: string[] }
  */

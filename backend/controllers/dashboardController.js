@@ -5,20 +5,20 @@
 import { getPool } from '../config/database.js';
 
 /**
- * Získání dashboard statistik
+ * Returns the dashboard statistics
  */
 export async function getDashboardStats(req, res, next) {
   try {
     const pool = getPool();
     
-    // Získání statistik z view
+    // Statistics from the view
     const statsResult = await pool.query('SELECT * FROM dashboard_stats');
-    // COUNT vrací PostgreSQL jako text, proto převod na čísla
+    // PostgreSQL returns COUNT as text, so convert it to numbers
     const stats = Object.fromEntries(
       Object.entries(statsResult.rows[0]).map(([name, count]) => [name, Number(count)])
     );
     
-    // Získání průměrné doby řešení (v hodinách)
+    // Average time to resolve, in hours
     const avgTimeResult = await pool.query(`
       SELECT 
         AVG(EXTRACT(EPOCH FROM (updated_at - created_at)) / 3600) as avg_hours
@@ -40,7 +40,7 @@ export async function getDashboardStats(req, res, next) {
 }
 
 /**
- * Získání nejčastějších lokací
+ * Returns the most common locations
  */
 export async function getTopLocations(req, res, next) {
   try {
@@ -68,7 +68,7 @@ export async function getTopLocations(req, res, next) {
 }
 
 /**
- * Získání urgentních ticketů
+ * Returns the urgent tickets
  */
 export async function getUrgentTickets(req, res, next) {
   try {

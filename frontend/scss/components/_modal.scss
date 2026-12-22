@@ -8,6 +8,7 @@
 
 .modal {
   border: none;
+  margin: auto;
   padding: 0;
   background: transparent;
   max-width: 90vw;
@@ -46,7 +47,7 @@
   border-bottom: 1px solid $color-gray-light;
   position: sticky;
   top: 0;
-  background-color: $color-white;
+  background-color: $color-gray-dark;
   z-index: 1;
   
   @include mobile {
@@ -57,7 +58,7 @@
 .modal__title {
   font-size: $font-size-xl;
   font-weight: $font-weight-bold;
-  color: $color-gray-dark;
+  color: $color-white;
   margin: 0;
   
   @include mobile {
@@ -121,7 +122,7 @@
 
 .ticket-detail__value {
   font-size: $font-size-base;
-  color: $color-gray-dark;
+  color: $color-white;
   line-height: 1.6;
 }
 

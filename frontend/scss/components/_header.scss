@@ -47,7 +47,7 @@
   border: none;
   padding: $spacing-sm;
   cursor: pointer;
-  color: $color-gray-dark;
+  color: $color-white;
   
   @include mobile {
     display: flex;
@@ -118,7 +118,7 @@
 .main-nav__link {
   display: block;
   padding: $spacing-md $spacing-lg;
-  color: $color-gray-dark;
+  color: $color-white;
   font-weight: $font-weight-medium;
   transition: color $transition-base, background-color $transition-base;
   border-bottom: 3px solid transparent;

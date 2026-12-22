@@ -5,7 +5,7 @@
 @use 'variables' as *;
 @use 'sass:color';
 
-// Flexbox centrování
+// Flexbox centering
 @mixin flex-center {
   display: flex;
   align-items: center;
@@ -113,7 +113,7 @@
   white-space: nowrap;
 }
 
-// Visually hidden (pro accessibility)
+// Visually hidden (for accessibility)
 @mixin visually-hidden {
   position: absolute;
   width: 1px;

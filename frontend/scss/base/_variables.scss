@@ -3,11 +3,11 @@
 // ============================================
 
 // Sci-Fi / Cyber Color Scheme
-$color-primary: #00d4ff;        // Cyan neon - hlavní barva
-$color-secondary: #7b2cbf;     // Purple cyber - sekundární barva
-$color-accent: #ff006e;         // Pink neon - akcentní barva
-$color-neutral: #8e9aaf;       // Slate gray - neutrální barva
-$color-background: #0a0e27;    // Deep space blue - pozadí
+$color-primary: #00d4ff;        // Cyan neon - main colour
+$color-secondary: #7b2cbf;     // Purple cyber - secondary colour
+$color-accent: #ff006e;         // Pink neon - accent colour
+$color-neutral: #8e9aaf;       // Slate gray - neutral colour
+$color-background: #0a0e27;    // Deep space blue - background
 
 // Cyber accent colors
 $color-cyber-blue: #00d4ff;
@@ -16,13 +16,13 @@ $color-cyber-pink: #ff006e;
 $color-cyber-green: #39ff14;
 $color-cyber-orange: #ff6b35;
 
-// Odvozené barvy
+// Derived colours
 $color-success: $color-secondary;
 $color-warning: $color-accent;
 $color-error: #dc3545;
 $color-info: $color-primary;
 
-// Neutrální barvy (sci-fi theme)
+// Neutral colours (sci-fi theme)
 $color-white: #ffffff;
 $color-black: #000000;
 $color-gray-light: rgba(142, 154, 175, 0.3);
@@ -30,7 +30,7 @@ $color-gray: #8e9aaf;
 $color-gray-dark: #1a1f3a;
 $color-dark: #0a0e27;
 
-// Typografie
+// Typography
 $font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 $font-size-base: 16px;
 $font-size-small: 14px;
@@ -41,7 +41,7 @@ $font-weight-normal: 400;
 $font-weight-medium: 500;
 $font-weight-bold: 700;
 
-// Rozestupy (spacing)
+// Spacing
 $spacing-xs: 0.25rem;   // 4px
 $spacing-sm: 0.5rem;    // 8px
 $spacing-md: 1rem;      // 16px
@@ -49,7 +49,7 @@ $spacing-lg: 1.5rem;    // 24px
 $spacing-xl: 2rem;      // 32px
 $spacing-xxl: 3rem;     // 48px
 
-// Breakpointy (pro responsive design)
+// Breakpoints (responsive design)
 $breakpoint-mobile: 480px;
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;

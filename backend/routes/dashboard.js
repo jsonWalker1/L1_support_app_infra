@@ -12,13 +12,13 @@ import { asyncHandler } from '../middleware/errorHandler.js';
 
 const router = express.Router();
 
-// GET /api/dashboard/stats - Získání dashboard statistik
+// GET /api/dashboard/stats - dashboard statistics
 router.get('/stats', asyncHandler(getDashboardStats));
 
-// GET /api/dashboard/locations - Získání nejčastějších lokací
+// GET /api/dashboard/locations - most common locations
 router.get('/locations', asyncHandler(getTopLocations));
 
-// GET /api/dashboard/urgent - Získání urgentních ticketů
+// GET /api/dashboard/urgent - urgent tickets
 router.get('/urgent', asyncHandler(getUrgentTickets));
 
 export default router;
