@@ -1,0 +1,9 @@
+---
+# Sets up the whole server in the right order.
+- import_playbook: playbook-postgreSQL.yml
+- import_playbook: playbook-postgreSQL-user.yml
+- import_playbook: playbook-postgreSQL-schema.yml
+- import_playbook: playbook-postgreSQL-seed.yml
+- import_playbook: playbook-node-js.yml
+- import_playbook: playbook-frontend.yml
+- import_playbook: playbook-nginx.yml

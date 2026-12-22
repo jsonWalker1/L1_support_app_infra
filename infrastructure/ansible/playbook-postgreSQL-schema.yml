@@ -1,0 +1,14 @@
+---
+- name: Create tables
+  hosts: web
+  become: true
+  tasks:
+    # Runs as the app user, so the app owns its tables.
+    # The schema can be applied again without changing existing data.
+    - name: Apply the schema
+      ansible.builtin.command:
+        cmd: psql -h 127.0.0.1 -U {{ db_user }} -d {{ db_name }} -q -v ON_ERROR_STOP=1
+        stdin: "{{ lookup('ansible.builtin.file', repo_root + '/SQL/schema.sql') }}"
+      environment:
+        PGPASSWORD: "{{ db_password }}"
+      changed_when: false

@@ -12,3 +12,9 @@ node_modules/
 
 # OS
 .DS_Store
+
+
+# Local settings
+*.tfvars
+!*.example.tfvars
+infrastructure/ansible/inventory.ini

@@ -24,7 +24,7 @@ CREATE INDEX IF NOT EXISTS idx_tickets_deadline ON tickets(deadline);
 CREATE INDEX IF NOT EXISTS idx_tickets_location ON tickets(location);
 
 -- Full-text search index pro vyhledávání v nadpisu a popisu
-CREATE INDEX IF NOT EXISTS idx_tickets_search ON tickets USING gin(to_tsvector('czech', title || ' ' || description));
+CREATE INDEX IF NOT EXISTS idx_tickets_search ON tickets USING gin(to_tsvector('simple', title || ' ' || description));
 
 -- Trigger pro automatickou aktualizaci updated_at
 CREATE OR REPLACE FUNCTION update_updated_at_column()
@@ -35,6 +35,7 @@ BEGIN
 END;
 $$ language 'plpgsql';
 
+DROP TRIGGER IF EXISTS update_tickets_updated_at ON tickets;
 CREATE TRIGGER update_tickets_updated_at 
     BEFORE UPDATE ON tickets 
     FOR EACH ROW 

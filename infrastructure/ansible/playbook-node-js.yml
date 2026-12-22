@@ -1,46 +1,81 @@
 ---
-- hosts: web #instance kde se playbook spusti
-  become: yes #sudo 
+- name: Deploy the backend
+  hosts: web
+  become: true
   tasks:
-    - name: mkdir for backend
-      file:
-        path: /home/tom/L1_support_app/backend
+    - name: Install Node.js and rsync
+      ansible.builtin.apt:
+        name:
+          - nodejs
+          - npm
+          - rsync
+        state: present
+        update_cache: true
+
+    - name: Create a system user for the app
+      ansible.builtin.user:
+        name: "{{ app_user }}"
+        system: true
+        create_home: false
+        shell: /usr/sbin/nologin
+
+    - name: Create the app folder
+      ansible.builtin.file:
+        path: "{{ app_dir }}/backend"
         state: directory
-        owner: tom
-        group: tom
-        mode: '0755'
+        mode: "0755"
 
-    - name: push files
+    - name: Copy the backend
       ansible.posix.synchronize:
-        src: /home/tom/GoogleDrive/testWeb/backend/
-        dest: /home/tom/L1_support_app/backend/
-        recursive: yes 
+        src: "{{ repo_root }}/backend/"
+        dest: "{{ app_dir }}/backend/"
+        delete: true
+        owner: false
+        group: false
+        rsync_opts:
+          - --exclude=node_modules
+          - --exclude=.env
+      notify: Restart backend
 
-    - name: Create daemon
-      copy:
-        dest: /etc/systemd/system/node-js.service
+    - name: Install dependencies
+      ansible.builtin.command:
+        cmd: npm ci --omit=dev
+        chdir: "{{ app_dir }}/backend"
+      changed_when: false
+
+    - name: Write the database settings
+      ansible.builtin.copy:
+        dest: /etc/l1-support.env
         content: |
-          [Unit]
-          Description=My Node.js App
-          After=network.target
-
-          [Service]
-          ExecStart=/usr/bin/node /home/tom/L1_support_app/backend/server.js
-          Restart=always
-          User=tom
-          Environment=NODE_ENV=production
-          WorkingDirectory=/home/tom/L1_support_app/backend
-
-          [Install]
-          WantedBy=multi-user.target
+          NODE_ENV=production
+          PORT={{ backend_port }}
+          PGHOST=127.0.0.1
+          PGDATABASE={{ db_name }}
+          PGUSER={{ db_user }}
+          PGPASSWORD="{{ db_password }}"
         owner: root
         group: root
-        mode: '0644'
-    - name: Rel systemd
-      command: systemctl daemon-reload
+        mode: "0600"
+      no_log: true
+      notify: Restart backend
 
-    - name: Start and enable Node.js
-      systemd:
-        name: node-js
+    - name: Create the systemd service
+      ansible.builtin.template:
+        src: templates/l1-support.service.j2
+        dest: /etc/systemd/system/l1-support.service
+        mode: "0644"
+      notify: Restart backend
+
+    - name: Start the backend
+      ansible.builtin.systemd:
+        name: l1-support
         state: started
-        enabled: yes
+        enabled: true
+        daemon_reload: true
+
+  handlers:
+    - name: Restart backend
+      ansible.builtin.systemd:
+        name: l1-support
+        state: restarted
+        daemon_reload: true

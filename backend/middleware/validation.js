@@ -22,11 +22,11 @@ export function validateTicket(data) {
     errors.push('Description is required and must be a non-empty string');
   }
   
-  if (data.priority && !['low', 'normal', 'high', 'urgent'].includes(data.priority)) {
+  if (data.priority !== undefined && !['low', 'normal', 'high', 'urgent'].includes(data.priority)) {
     errors.push('Priority must be one of: low, normal, high, urgent');
   }
   
-  if (data.status && !['open', 'in-progress', 'resolved'].includes(data.status)) {
+  if (data.status !== undefined && !['open', 'in-progress', 'resolved'].includes(data.status)) {
     errors.push('Status must be one of: open, in-progress, resolved');
   }
   
@@ -38,6 +38,10 @@ export function validateTicket(data) {
     errors.push('Location must be max 100 characters');
   }
   
+  if (data.notes && typeof data.notes !== 'string') {
+    errors.push('Notes must be a string');
+  }
+  
   if (data.deadline && isNaN(Date.parse(data.deadline))) {
     errors.push('Deadline must be a valid date');
   }
@@ -47,27 +51,3 @@ export function validateTicket(data) {
     errors
   };
 }
-
-/**
- * Middleware pro validaci request body
- * @param {Function} validator - Validátor funkce
- * @returns {Function} Express middleware
- */
-export function validateRequest(validator) {
-  return (req, res, next) => {
-    const validation = validator(req.body);
-    
-    if (!validation.valid) {
-      return res.status(400).json({
-        success: false,
-        error: {
-          message: 'Validation failed',
-          details: validation.errors
-        }
-      });
-    }
-    
-    next();
-  };
-}
-

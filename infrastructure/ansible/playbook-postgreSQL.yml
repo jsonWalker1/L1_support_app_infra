@@ -1,25 +1,20 @@
 ---
-  - hosts: web
-    become: yes
-    tasks:
-      - name: apt install postgeSQL
-        apt: 
-          name: 
-            - postgresql 
-            - postgresql-contrib
-          state: present
-          update-cache: yes
+- name: Install PostgreSQL
+  hosts: web
+  become: true
+  tasks:
+    - name: Install packages
+      ansible.builtin.apt:
+        name:
+          - postgresql
+          - postgresql-contrib
+          - python3-psycopg2 # needed by the Ansible PostgreSQL modules
+          - acl # lets Ansible switch to the postgres user
+        state: present
+        update_cache: true
 
-      - name: apt install psycopg2 dependency
-        apt:
-          name: python3-psycopg2
-          state: present
-
-      - name: Ensure postgeSQL running
-        service:
-          name: postgresql
-          state: started
-          enabled: yes
-
-
-
+    - name: Start PostgreSQL
+      ansible.builtin.service:
+        name: postgresql
+        state: started
+        enabled: true

@@ -1,27 +1,5 @@
-// ============================================
-// Server Configuration
-// ============================================
-
-/**
- * Server configuration
- */
+// Listens on localhost only. Nginx is the public entry point.
 export const serverConfig = {
-  port: process.env.PORT || 3000,
-  nodeEnv: process.env.NODE_ENV || 'development',
-  corsOrigin: process.env.CORS_ORIGIN || '*',
+  port: parseInt(process.env.PORT || '3000', 10),
+  host: process.env.HOST || '127.0.0.1',
 };
-
-/**
- * Zkontroluje, zda jsou všechny potřebné environment variables nastavené
- * @returns {Object} { valid: boolean, missing: string[] }
- */
-export function validateEnv() {
-  const required = ['PGUSER', 'POSTGRES_PASSWORD', 'RAILWAY_TCP_PROXY_DOMAIN', 'RAILWAY_TCP_PROXY_PORT', 'PGDATABASE'];
-  const missing = required.filter(key => !process.env[key]);
-  
-  return {
-    valid: missing.length === 0,
-    missing
-  };
-}
-

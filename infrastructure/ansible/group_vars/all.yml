@@ -1,0 +1,12 @@
+---
+repo_root: "{{ playbook_dir }}/../.."
+
+app_user: l1support
+app_dir: /opt/l1-support
+web_root: /var/www/app
+backend_port: 3000
+
+db_name: l1_support
+db_user: appuser
+# Never stored in the repository. Set it before running: export L1_DB_PASSWORD=...
+db_password: "{{ lookup('ansible.builtin.env', 'L1_DB_PASSWORD') }}"

@@ -40,7 +40,7 @@ export async function getTickets(req, res, next) {
     
     // Full-text search
     if (search) {
-      query += ` AND (to_tsvector('czech', title || ' ' || description) @@ plainto_tsquery('czech', $${paramIndex}))`;
+      query += ` AND (to_tsvector('simple', title || ' ' || description) @@ plainto_tsquery('simple', $${paramIndex}))`;
       values.push(search);
       paramIndex++;
     }
@@ -150,18 +150,16 @@ export async function updateTicket(req, res, next) {
     const { id } = req.params;
     const updateData = req.body;
     
-    // Validace, pokud jsou poskytnutá data
-    if (Object.keys(updateData).length > 0) {
-      const validation = validateTicket({ ...updateData, title: updateData.title || 'dummy', description: updateData.description || 'dummy' });
-      if (!validation.valid && (updateData.title || updateData.description)) {
-        return res.status(400).json({
-          success: false,
-          error: {
-            message: 'Validation failed',
-            details: validation.errors
-          }
-        });
-      }
+    // Chybějící povinná pole doplníme, ať se kontrolují jen odeslaná data
+    const validation = validateTicket({ title: '-', description: '-', ...updateData });
+    if (!validation.valid) {
+      return res.status(400).json({
+        success: false,
+        error: {
+          message: 'Validation failed',
+          details: validation.errors
+        }
+      });
     }
     
     const allowedFields = ['title', 'description', 'location', 'priority', 'status', 'deadline', 'notes'];
@@ -171,7 +169,7 @@ export async function updateTicket(req, res, next) {
     
     // Sestavení SET části dotazu
     for (const field of allowedFields) {
-      if (updateData.hasOwnProperty(field)) {
+      if (Object.hasOwn(updateData, field)) {
         updates.push(`${field} = $${paramIndex}`);
         values.push(field === 'title' || field === 'description' || field === 'location' || field === 'notes' 
           ? (updateData[field]?.trim() || null)

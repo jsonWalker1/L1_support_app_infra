@@ -1,15 +1,47 @@
 ---
-- hosts: web
-  become: yes
+- name: Set up Nginx
+  hosts: web
+  become: true
   tasks:
-    - name: Install proxy
-      apt:
+    - name: Install Nginx
+      ansible.builtin.apt:
         name: nginx
         state: present
+        update_cache: true
 
-    - name: Ensure Nginx is running
-      service:
+    - name: Copy the site configuration
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/app
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: Enable the site
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/app
+        dest: /etc/nginx/sites-enabled/app
+        state: link
+      notify: Reload Nginx
+
+    # Two sites cannot both be the default server.
+    - name: Disable the default site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Reload Nginx
+
+    - name: Check the configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Start Nginx
+      ansible.builtin.service:
         name: nginx
         state: started
-        enabled: yes
+        enabled: true
 
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

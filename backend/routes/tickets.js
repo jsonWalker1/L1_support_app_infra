@@ -14,6 +14,17 @@ import { asyncHandler } from '../middleware/errorHandler.js';
 
 const router = express.Router();
 
+// ID musí být celé číslo v rozsahu databáze
+router.param('id', (req, res, next, id) => {
+  if (!/^\d{1,9}$/.test(id)) {
+    return res.status(400).json({
+      success: false,
+      error: { message: 'Ticket ID must be a number' }
+    });
+  }
+  next();
+});
+
 // GET /api/tickets - Získání všech ticketů
 router.get('/', asyncHandler(getTickets));
 

@@ -1,0 +1,17 @@
+[Unit]
+Description=L1 support API
+After=network.target postgresql.service
+
+[Service]
+ExecStart=/usr/bin/node {{ app_dir }}/backend/server.js
+WorkingDirectory={{ app_dir }}/backend
+EnvironmentFile=/etc/l1-support.env
+User={{ app_user }}
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

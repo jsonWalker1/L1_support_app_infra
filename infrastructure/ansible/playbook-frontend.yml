@@ -1,20 +1,22 @@
 ---
-
-- name: Deploy frontend
+- name: Deploy the frontend
   hosts: web
-  become: yes
-  tasks: 
-    - name: mkdir for frontend
-      file:
-        path: /var/www/app/
+  become: true
+  tasks:
+    - name: Create the web folder
+      ansible.builtin.file:
+        path: "{{ web_root }}"
         state: directory
-        owner: tom
-        group: tom
-        mode: '0755'
+        mode: "0755"
 
-    - name: deploy frontend
+    - name: Copy the frontend
       ansible.posix.synchronize:
-        src: /home/tom/GoogleDrive/testWeb/repo/frontend/
-        dest: /var/www/app/
-        recursive: yes
-
+        src: "{{ repo_root }}/frontend/"
+        dest: "{{ web_root }}/"
+        delete: true
+        owner: false
+        group: false
+        rsync_opts:
+          - --exclude=node_modules
+          - --exclude=scss
+          - --exclude=package*.json

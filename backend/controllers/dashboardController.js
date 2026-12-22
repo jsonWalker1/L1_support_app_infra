@@ -13,12 +13,10 @@ export async function getDashboardStats(req, res, next) {
     
     // Získání statistik z view
     const statsResult = await pool.query('SELECT * FROM dashboard_stats');
-    const stats = statsResult.rows[0] || {
-      open_tickets: 0,
-      in_progress_tickets: 0,
-      resolved_this_month: 0,
-      total_resolved: 0
-    };
+    // COUNT vrací PostgreSQL jako text, proto převod na čísla
+    const stats = Object.fromEntries(
+      Object.entries(statsResult.rows[0]).map(([name, count]) => [name, Number(count)])
+    );
     
     // Získání průměrné doby řešení (v hodinách)
     const avgTimeResult = await pool.query(`
@@ -30,7 +28,7 @@ export async function getDashboardStats(req, res, next) {
     `);
     
     const avgHours = avgTimeResult.rows[0]?.avg_hours || 0;
-    stats.avg_resolution_hours = parseFloat(avgHours.toFixed(2));
+    stats.avg_resolution_hours = parseFloat(Number(avgHours).toFixed(2));
     
     res.json({
       success: true,
@@ -52,7 +50,7 @@ export async function getTopLocations(req, res, next) {
     const result = await pool.query(`
       SELECT 
         location,
-        COUNT(*) as count
+        COUNT(*)::int as count
       FROM tickets
       WHERE location IS NOT NULL AND location != ''
       GROUP BY location

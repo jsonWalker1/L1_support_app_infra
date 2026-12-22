@@ -1,47 +1,15 @@
 # Backend API
 
-Modulární Express.js backend pro L1 Support Manager.
+Express API for the ticketing app. See the [main README](../README.md) for setup.
 
-## Struktura
-
-```
-backend/
-├── config/          # Konfigurace (database, server)
-├── controllers/     # Business logika (ticketController, dashboardController)
-├── middleware/      # Middleware (errorHandler, validation)
-├── routes/          # API routes (tickets, dashboard)
-├── utils/           # Utility funkce
-└── server.js        # Hlavní server soubor
-```
-
-## API Endpoints
-
-### Tickets
-
-- `GET /api/tickets` - Získání všech ticketů (s filtry: ?status=open&priority=high&search=text)
-- `GET /api/tickets/:id` - Získání ticketu podle ID
-- `POST /api/tickets` - Vytvoření nového ticketu
-- `PUT /api/tickets/:id` - Aktualizace ticketu
-- `DELETE /api/tickets/:id` - Smazání ticketu
-
-### Dashboard
-
-- `GET /api/dashboard/stats` - Dashboard statistiky
-- `GET /api/dashboard/locations` - Nejčastější lokace (?limit=5)
-- `GET /api/dashboard/urgent` - Urgentní tickety (?limit=5)
-
-### Health Check
-
-- `GET /api/health` - Kontrola stavu serveru
-
-## Spuštění
-
-```bash
-# Development
-npm run dev:backend
-
-# Production
-npm start
-```
-
-
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/api/health` | Checks the database connection |
+| GET | `/api/tickets` | Lists tickets. Filters: `status`, `priority`, `location`, `search`, `limit`, `offset` |
+| GET | `/api/tickets/:id` | Returns one ticket |
+| POST | `/api/tickets` | Creates a ticket |
+| PUT | `/api/tickets/:id` | Changes a ticket |
+| DELETE | `/api/tickets/:id` | Deletes a ticket |
+| GET | `/api/dashboard/stats` | Ticket counts and average resolution time |
+| GET | `/api/dashboard/locations` | Most common locations |
+| GET | `/api/dashboard/urgent` | Open tickets with high priority |
